@@ -169,9 +169,9 @@ const GOOGLE_ADS_CONFIG = {
 const GOOGLE_ADS_CONFIG_CAMPAIGN = {
   id: 'AW-18540486129',
   labels: {
-    appointment: '', // Vul conversielabel in (Google Ads -> Doelen -> Conversies)
-    phone: '',       // Vul conversielabel in voor bellen
-    whatsapp: ''     // Vul conversielabel in voor WhatsApp
+    appointment: 'yfxaCN6KibkdEPG75YhF', // Afspraak geboekt (Website)
+    phone: '5Oe4CPOTibkdEPG75YhF',       // Klik op telefoonnummer (078)
+    whatsapp: 'FZHBCPaTibkdEPG75YhF'     // Klik op WhatsApp (06)
   }
 };
 
@@ -184,13 +184,14 @@ function trackGoogleAdsConversion(conversionType, details = {}) {
       // Zonder enig label blijft het oorspronkelijke gedrag behouden (alleen account-ID)
       const sendTo = targets.length === 0 ? GOOGLE_ADS_CONFIG.id : (targets.length === 1 ? targets[0] : targets);
       
-      // Google Ads Conversie Gebeurtenis
+      // Google Ads Conversie Gebeurtenis (met sendBeacon zodat navigatie/tel-dialer de hit nooit afbreekt)
       window.gtag('event', 'conversion', {
         send_to: sendTo,
         event_category: details.event_category || 'Lead',
         event_label: details.event_label || conversionType,
         value: details.value || 1.0,
-        currency: details.currency || 'EUR'
+        currency: details.currency || 'EUR',
+        transport_type: 'beacon'
       });
 
       // Google Standaard Lead Gebeurtenis
@@ -198,7 +199,8 @@ function trackGoogleAdsConversion(conversionType, details = {}) {
         event_category: details.event_category || 'Lead',
         event_label: details.event_label || conversionType,
         value: details.value || 1.0,
-        currency: details.currency || 'EUR'
+        currency: details.currency || 'EUR',
+        transport_type: 'beacon'
       });
 
       // Eigen GA4-gebeurtenis per actie, zodat die in Google Ads als conversie te importeren is
@@ -210,7 +212,8 @@ function trackGoogleAdsConversion(conversionType, details = {}) {
       if (ga4EventNames[conversionType]) {
         window.gtag('event', ga4EventNames[conversionType], {
           event_category: details.event_category || 'Lead',
-          event_label: details.event_label || conversionType
+          event_label: details.event_label || conversionType,
+          transport_type: 'beacon'
         });
       }
 
@@ -3840,8 +3843,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
         <div class="video-lightbox-frame-wrap" id="videoLightboxFrameWrap">
           <video 
             id="videoLightboxPlayer" 
-            src="${pfx}assets/video/staopstoelen_bedrijfsvideo_dordrecht.mp4?v=10.470" 
-            poster="${pfx}assets/video/video_poster_scene2.jpg?v=10.470" 
+            src="${pfx}assets/video/staopstoelen_bedrijfsvideo_dordrecht.mp4?v=10.471" 
+            poster="${pfx}assets/video/video_poster_scene2.jpg?v=10.471" 
             controls 
             playsinline 
             preload="auto"
@@ -3905,8 +3908,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/staopstoelen_geertjan_carrera_aanrader_web.mp4?v=10.470`;
-      player.poster = `${pfx}assets/video/geertjan_carrera_aanrader_poster.jpg?v=10.470`;
+      player.src = `${pfx}assets/video/staopstoelen_geertjan_carrera_aanrader_web.mp4?v=10.471`;
+      player.poster = `${pfx}assets/video/geertjan_carrera_aanrader_poster.jpg?v=10.471`;
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -3918,8 +3921,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/staopstoelen_geertjan_rene_aanrader_web.mp4?v=10.470`;
-      player.poster = `${pfx}assets/video/geertjan_rene_aanrader_poster.jpg?v=10.470`;
+      player.src = `${pfx}assets/video/staopstoelen_geertjan_rene_aanrader_web.mp4?v=10.471`;
+      player.poster = `${pfx}assets/video/geertjan_rene_aanrader_poster.jpg?v=10.471`;
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -3931,8 +3934,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/staopstoelen_rene_showcase_alle_kleuren_standen.mp4?v=10.470`;
-      player.poster = `${pfx}assets/stoelen/rene_showcase_cognac_ronde_rvs_voet.jpg?v=10.470`;
+      player.src = `${pfx}assets/video/staopstoelen_rene_showcase_alle_kleuren_standen.mp4?v=10.471`;
+      player.poster = `${pfx}assets/stoelen/rene_showcase_cognac_ronde_rvs_voet.jpg?v=10.471`;
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -3944,7 +3947,7 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/staopstoelen_ravi_showcase_alle_kleuren_standen.mp4?v=10.470`;
+      player.src = `${pfx}assets/video/staopstoelen_ravi_showcase_alle_kleuren_standen.mp4?v=10.471`;
       player.poster = `${pfx}assets/chair_ravi_cozy.png?v=10.438`;
       player.style.display = "block";
       player.currentTime = 0;
@@ -3957,8 +3960,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/staopstoelen_rene_man_aanbieding_web.mp4?v=10.470`;
-      player.poster = `${pfx}assets/rene_man_video_poster.jpg?v=10.470`;
+      player.src = `${pfx}assets/video/staopstoelen_rene_man_aanbieding_web.mp4?v=10.471`;
+      player.poster = `${pfx}assets/rene_man_video_poster.jpg?v=10.471`;
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -3970,8 +3973,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/staopstoelen_rene_aanbieding_web.mp4?v=10.470`;
-      player.poster = `${pfx}assets/rene_video_poster.jpg?v=10.470`;
+      player.src = `${pfx}assets/video/staopstoelen_rene_aanbieding_web.mp4?v=10.471`;
+      player.poster = `${pfx}assets/rene_video_poster.jpg?v=10.471`;
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -3983,7 +3986,7 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/staopstoelen_ravi_aanbieding_staand.mp4?v=10.470`;
+      player.src = `${pfx}assets/video/staopstoelen_ravi_aanbieding_staand.mp4?v=10.471`;
       player.poster = `${pfx}assets/chair_ravi_cozy.png?v=10.419`;
       player.style.display = "block";
       player.currentTime = 0;
@@ -3996,8 +3999,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = `${pfx}assets/video/zitmeting_proefzitten_dordrecht.mp4?v=10.470`;
-      player.poster = `${pfx}assets/video/zitmeting_poster.jpg?v=10.470`;
+      player.src = `${pfx}assets/video/zitmeting_proefzitten_dordrecht.mp4?v=10.471`;
+      player.poster = `${pfx}assets/video/zitmeting_poster.jpg?v=10.471`;
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -4010,7 +4013,7 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
     }
     if (iframe) {
       iframe.style.display = "block";
-      iframe.src = `certified-fitform-video.html?mode=afspraak&embed=1&autoplay=1&v=10.470`;
+      iframe.src = `certified-fitform-video.html?mode=afspraak&embed=1&autoplay=1&v=10.471`;
     }
   } else if (mode === "revisie" || mode === "inspectie") {
     if (heading) heading.textContent = "Het Volledige Revisieproces • Certified Fitform";
@@ -4019,8 +4022,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = "assets/video/revisie_proces_dordrecht.mp4?v=10.470";
-      player.poster = "assets/video/revisie_poster.jpg?v=10.470";
+      player.src = "assets/video/revisie_proces_dordrecht.mp4?v=10.471";
+      player.poster = "assets/video/revisie_poster.jpg?v=10.471";
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(() => {});
@@ -4033,7 +4036,7 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
     }
     if (iframe) {
       iframe.style.display = "block";
-      iframe.src = `certified-fitform-video.html?mode=consumer&embed=1&autoplay=1&v=10.470`;
+      iframe.src = `certified-fitform-video.html?mode=consumer&embed=1&autoplay=1&v=10.471`;
     }
   } else {
     if (heading) heading.textContent = "Waarom Certified Fitform";
@@ -4042,8 +4045,8 @@ window.openCertifiedVideoModal = function(mode = "consumer") {
       iframe.style.display = "none";
     }
     if (player) {
-      player.src = "assets/video/staopstoelen_bedrijfsvideo_dordrecht.mp4?v=10.470";
-      player.poster = "assets/video/video_poster_scene2.jpg?v=10.470";
+      player.src = "assets/video/staopstoelen_bedrijfsvideo_dordrecht.mp4?v=10.471";
+      player.poster = "assets/video/video_poster_scene2.jpg?v=10.471";
       player.style.display = "block";
       player.currentTime = 0;
       player.play().catch(err => console.log("Autoplay notice:", err));
