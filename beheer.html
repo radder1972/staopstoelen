@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@700&family=Kalam:wght@700&display=swap">
-  <link rel="stylesheet" href="style.css?v=10.471">
+  <link rel="stylesheet" href="style.css?v=10.472">
   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -1533,7 +1533,7 @@
       <input type="password" class="login-input" id="passwordInput" placeholder="Wachtwoord" autofocus>
       <div class="login-error" id="loginError">Onjuist wachtwoord. Probeer het opnieuw.</div>
       <button class="btn btn-primary" style="width: 100%;" id="loginBtn">Inloggen</button>
-      <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 14px; text-align: center; letter-spacing: 0.3px;">staopstoelen.nl beheer • <span>Versie 10.471</span></div>
+      <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 14px; text-align: center; letter-spacing: 0.3px;">staopstoelen.nl beheer • <span>Versie 10.472</span></div>
     </div>
   </div>
 
@@ -1543,7 +1543,7 @@
       <div class="admin-logo-wrapper">
         <a href="index.html" class="admin-logo">staopstoelen<span>.nl</span></a>
         <span class="admin-badge-pill">Beheer</span>
-        <span class="admin-version-pill" title="Actieve versie van Staopstoelen.nl">v10.471</span>
+        <span class="admin-version-pill" title="Actieve versie van Staopstoelen.nl">v10.472</span>
       </div>
 
       <div class="admin-header-right">
@@ -1565,6 +1565,10 @@
             <a href="orderbon.html" class="dropdown-item" target="_blank">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
               <span>Orderbon (A4 Drukwerk)</span>
+            </a>
+            <a href="offerte.html" class="dropdown-item" target="_blank" style="background: #f0fdf4; font-weight: 700; color: #15803d;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 15l2 2 4-4"></path></svg>
+              <span>Gespecificeerde Offerte (A4)</span>
             </a>
             <a href="factuur.html" class="dropdown-item" target="_blank">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
@@ -3493,6 +3497,32 @@
             </div>
           </article>
 
+          <article class="huisstijl-doc-card">
+            <div class="huisstijl-card-body">
+              <div class="huisstijl-card-badge-row">
+                <span class="huisstijl-badge-pill green">A4 Formaat • PDF</span>
+                <span class="huisstijl-badge-pill orange">9% Btw Sta-op Stoelen</span>
+              </div>
+              <h3 class="huisstijl-card-title">Gespecificeerde Maatwerkofferte (A4)</h3>
+              <p class="huisstijl-card-desc">
+                Interactieve offertegenerator voor maatwerk sta-op stoelen en accessoires. Voorzien van automatische 9% btw-berekening, 1-klik merkwisselaar en <strong>🔗 Kopieer Deellink</strong> om een ingevulde offerte direct met Geertjan te delen.
+              </p>
+              <ul class="huisstijl-card-meta-list">
+                <li class="huisstijl-card-meta-item"><span class="huisstijl-meta-check">✓</span> Vooringevuld voor Klant Jagersma (Fitform Vario 574-02 • € 5.327,-)</li>
+                <li class="huisstijl-card-meta-item"><span class="huisstijl-meta-check">✓</span> Deellink kopiëren inclusief alle wijzigingen via WhatsApp</li>
+                <li class="huisstijl-card-meta-item"><span class="huisstijl-meta-check">✓</span> Direct opslaan als 1-pagina A4 PDF of blanco gebruiken</li>
+              </ul>
+            </div>
+            <div class="huisstijl-card-actions">
+              <a href="offerte.html?brand=schipper" target="_blank" class="huisstijl-btn-primary">
+                Open Schipper Offerte
+              </a>
+              <a href="offerte.html?brand=staopstoelen" target="_blank" class="huisstijl-btn-secondary">
+                Open staopstoelen.nl Offerte
+              </a>
+            </div>
+          </article>
+
           </div>
         </details>
 
@@ -4085,7 +4115,7 @@
 
   <footer style="background-color: var(--color-forest-dark); color: var(--color-light); padding: 24px 0; text-align: center; margin-top: auto;">
     <div class="container" style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">
-      &copy; 2026 staopstoelen.nl Beheersysteem. Beveiligde beheerdersomgeving. | <span>Versie 10.471</span>
+      &copy; 2026 staopstoelen.nl Beheersysteem. Beveiligde beheerdersomgeving. | <span>Versie 10.472</span>
     </div>
   </footer>
 
