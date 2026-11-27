@@ -2236,36 +2236,9 @@
       }
     }
 
-    // Bepaal de exacte fabrieksactiekorting per Fitform maatwerkmodel
+    // Bepaal de fabrieksactiekorting per Fitform maatwerkmodel (uitgeschakeld na afloop van de actie)
     function getFitformActieInfo(item) {
-      if (!item) return null;
-      const isOccasion = (item.condition && item.condition.toLowerCase() === 'occasion') || 
-                         (item.badgeType === 'reco') || 
-                         (item.badge && (item.badge.toLowerCase().includes('gereviseerd') || item.badge.toLowerCase().includes('gereconditioneerd') || item.badge.toLowerCase().includes('verkocht'))) ||
-                         (item.name && (item.name.toLowerCase().includes('reco') || item.name.toLowerCase().includes('occasion') || item.name.toLowerCase().includes('demo')));
-      if (isOccasion) return null;
-
-      const brand = (item.brand || '').toLowerCase();
-      const name = (item.name || '').toLowerCase();
-      const model = (item.model || '').toLowerCase();
-      const fullText = `${brand} ${name} ${model}`;
-
-      if (!fullText.includes('fitform') && !item.is_offer) return null;
-
-      // 1. 600-serie: €600 korting
-      if (fullText.includes('633') || fullText.includes('600') || fullText.includes('612') || fullText.includes('614') || fullText.includes('610')) {
-        return { korting: 600, label: '€600,- Korting', title: 'Fitform Najaarsactie: €600,- Fabriekskorting' };
-      }
-      // 2. 200-serie & 574 Vario: €500 korting
-      if (fullText.includes('247') || fullText.includes('200') || fullText.includes('239') || fullText.includes('574')) {
-        return { korting: 500, label: '€500,- Korting', title: 'Fitform Najaarsactie: €500,- Fabriekskorting' };
-      }
-      // 3. Overige 500-serie: €300 korting
-      if (fullText.includes('570') || fullText.includes('580') || fullText.includes('552') || fullText.includes('500') || fullText.includes('elevo') || fullText.includes('vario')) {
-        return { korting: 300, label: '€300,- Korting', title: 'Fitform Najaarsactie: €300,- Fabriekskorting' };
-      }
-
-      return { korting: 300, label: '€300,- Korting', title: 'Fitform Najaarsactie: €300,- Fabriekskorting' };
+      return null;
     }
 
     // Zelfstandige, gegarandeerd renderende herfstbeukenblaadjes voor in de modal
