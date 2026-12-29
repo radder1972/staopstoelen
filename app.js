@@ -2681,10 +2681,26 @@ function renderCalendar() {
     // Disable past dates
     const isPast = thisDate < minAllowedDate;
     
-    // Only Sundays are closed (Mondays open by appointment!)
-    const isSunday = thisDate.getDay() === 0;
+    // Sundays and Mondays are closed/blocked for online bookings
+    const dayOfWeek = thisDate.getDay();
+    const isSunday = dayOfWeek === 0;
+    const isMonday = dayOfWeek === 1;
+
+    // Specifically blocked week: Monday Dec 28, 2026 through Friday Jan 1, 2027
+    const yyyy = thisDate.getFullYear();
+    const mm = String(thisDate.getMonth() + 1).padStart(2, "0");
+    const dd = String(thisDate.getDate()).padStart(2, "0");
+    const isoDate = `${yyyy}-${mm}-${dd}`;
+    const blockedDates = [
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-01"
+    ];
+    const isBlockedDate = blockedDates.includes(isoDate);
     
-    if (isPast || isSunday) {
+    if (isPast || isSunday || isMonday || isBlockedDate) {
       dateCell.disabled = true;
     }
     
